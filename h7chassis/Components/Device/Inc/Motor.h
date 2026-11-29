@@ -69,8 +69,8 @@
  */
 typedef enum{
     DJI_GM6020,
-    DJI_M3508,
-    DJI_M350851,
+    DJI_M3508wheel,
+    DJI_M3508steer,
     DJI_M2006,
 }DJI_Motor_Type_e;
 

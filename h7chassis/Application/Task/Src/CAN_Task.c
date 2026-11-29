@@ -66,7 +66,6 @@ void CAN_Task(void const * argument)
     TickType_t CAN_Task_SysTick = 0;   /* 系统 tick 计数，用于分频 */
     for (;;)
     {
-
         //CAN_Task_SysTick = osKernelSysTick();   /* 读取系统 tick */
 			  CAN_Task_SysTick = xTaskGetTickCount();
         /* 1. 发送 4 个轮电机电流指令（CAN 0x200，给 C620 电调） */
@@ -74,7 +73,7 @@ void CAN_Task(void const * argument)
 																									 chassis.wheel_motor_set[M2].current_set,
 																									 chassis.wheel_motor_set[M3].current_set,
 																									 chassis.wheel_motor_set[M4].current_set);
-			  
+			   
 				TransmitSteerMotorCurrent(&FDCAN2_TxFrame,chassis.steer_motor_set[Forward_R].current_set,
 																									chassis.steer_motor_set[Forward_L].current_set,
 																									chassis.steer_motor_set[Back_R].current_set,

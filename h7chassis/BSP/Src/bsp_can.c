@@ -326,7 +326,7 @@ void Gimbal_Info_Update(uint32_t *Identifier, uint8_t *Rx_Buf, Gimbal_Info_Typed
     GiambalData->vision_shoot_state   = (flags >> 6) & 0x01; // bit6: 视觉建议射击
     GiambalData->reset_flag           = (flags >> 7) & 0x01; // bit7: 复位标志
 
-    /* ========================================
+    /* ========================================  
      * 3. 还原 Pitch 角度 (Data[2] 和 Data[3])
      * ======================================== */
     // 拼接回带符号的16位整型 (角度可能有负数)

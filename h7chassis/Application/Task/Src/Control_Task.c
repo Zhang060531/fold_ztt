@@ -39,6 +39,9 @@
 #include "INS_Task.h"
 #include "ramp.h"
 
+#include "FreeRTOS.h"
+#include "task.h"
+
 /* ===== 全局变量 =====
  * INS_Info             ：IMU 姿态数据（外部定义，见 INS_Task.c）
  * chassis              ：底盘控制核心结构体（本文件定义，全工程引用）
@@ -107,7 +110,9 @@ void Control_Task(void const * argument)
         Check_All_Motors_Offline();      /* 第1步：检测电机离线，离线电机电流清零 */
   
         FdbUpdate(&chassis);             // 第2步：读取全部反馈 
-
+				
+				
+				Chassis_Speed_Set();
 //  现在底盘速度设定改由云台通过 CAN 0x21 帧下发（见 FdbUpdate 里的 GetChassisXSpeedSet 等）。
         chassis.chassis_xyz_set[CHASSIS_X] = remote_ctrl.rc.ch[3] * 0.014;
         chassis.chassis_xyz_set[CHASSIS_Y] = remote_ctrl.rc.ch[2] * 0.014;
@@ -179,6 +184,42 @@ void ChassisInit(void)
     chassis.PowerCtrl[1].K4 = 16.324f;
 
     osDelay(10);
+}
+
+/**
+ * @brief 把云台下发的「模式 + 速度」翻译成底盘要执行的 X/Y/Z 速度设定
+ * @note  模式来源 0x22 帧（存 chassis.gimbal_data），速度来源 0x21 帧
+ *        （存 chassis.chassis_xyz_set，FdbUpdate 里已读好）。逻辑分三步：
+ *          1. 无力模式(zero_force) → 三轴全清 0（安全第一）
+ *          2. 云台掉线(0x21 超时)  → 三轴全清 0（防暴走）
+ *          3. 正常 → 用云台速度，再做死区（微小抖动清 0 防漂移）
+ *        注意：X/Y 是平移速度(m/s)，Z 是旋转角速度(rad/s)，死区阈值不同。
+ * @param 无
+ * @retval 无
+ */
+void Chassis_Speed_Set(void)
+{
+    /* 掉线检测：当前 tick - 0x21 帧最后到达的 tick，超过阈值就停车。
+     * time_now.speed_set[CHASSIS_X] 存的就是 0x21 帧到达时刻(见 FdbUpdate 第 419 行)。
+     * 三个轴在同一帧里更新，所以只用 X 轴的到达时刻判断即可。
+     * 用无符号相减再转 int，tick 溢出(约49天一圈)也能正确算时间差。 */
+    uint32_t now_tick  = xTaskGetTickCount();
+    uint32_t last_tick = chassis.time_now.speed_set[CHASSIS_X];
+    int      timeout   = ((int)(now_tick - last_tick)) > CHASSIS_CMD_TIMEOUT_TICK;
+
+    /* 无力模式 / 掉线：底盘必须停 */
+    if (chassis.gimbal_data.zero_force_state || timeout)
+    {
+        chassis.chassis_xyz_set[CHASSIS_X] = 0.0f;
+        chassis.chassis_xyz_set[CHASSIS_Y] = 0.0f;
+        chassis.chassis_xyz_set[CHASSIS_Z] = 0.0f;
+        return;
+    }
+
+    /* 死区：小于阈值的小速度清 0（摇杆回中后避免缓慢漂移） */
+    if (fabsf(chassis.chassis_xyz_set[CHASSIS_X]) < CHASSIS_DEADZONE_LIN) chassis.chassis_xyz_set[CHASSIS_X] = 0.0f;
+    if (fabsf(chassis.chassis_xyz_set[CHASSIS_Y]) < CHASSIS_DEADZONE_LIN) chassis.chassis_xyz_set[CHASSIS_Y] = 0.0f;
+    if (fabsf(chassis.chassis_xyz_set[CHASSIS_Z]) < CHASSIS_DEADZONE_ANG) chassis.chassis_xyz_set[CHASSIS_Z] = 0.0f;
 }
 
 

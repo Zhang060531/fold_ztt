@@ -55,7 +55,7 @@
 /**
  * @brief Length of SBUS received data
  */
-#define SBUS_RX_BUF_NUM		18u
+#define SBUS_RX_BUF_NUM		25u
 /**
  * @brief offset of remote control channel data
  */
@@ -146,7 +146,7 @@ typedef  struct
 	struct
 	{
 		int16_t ch[5];
-		uint8_t s[2];
+		uint8_t s[4];
 	} rc;
 	
 	/**

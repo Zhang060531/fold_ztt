@@ -46,18 +46,18 @@ DJI_Motor_Info_Typedef Shoot_Motor =
 
 // 舵轮电机(M3508), 同发 0x200, 分别收 0x201~0x204          放CAN2
 DJI_Motor_Info_Typedef Steer_Motor[4] = {
-    [0] = { .Type = DJI_M3508, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x201, } },
-    [1] = { .Type = DJI_M3508, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x202, } },
-    [2] = { .Type = DJI_M3508, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x203, } },
-    [3] = { .Type = DJI_M3508, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x204, } },
+    [0] = { .Type = DJI_M3508steer, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x201, } },
+    [1] = { .Type = DJI_M3508steer, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x202, } },
+    [2] = { .Type = DJI_M3508steer, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x203, } },
+    [3] = { .Type = DJI_M3508steer, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x204, } },
 };
 
 // 底盘 4 个轮电机(M3508), 同发 0x200, 分别收 0x201~0x204    放CAN1
 DJI_Motor_Info_Typedef Wheel_Motor[4] = {
-    [0] = { .Type = DJI_M3508, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x201, } },
-    [1] = { .Type = DJI_M3508, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x202, } },
-    [2] = { .Type = DJI_M3508, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x203, } },
-    [3] = { .Type = DJI_M3508, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x204, } },
+    [0] = { .Type = DJI_M3508wheel, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x201, } },
+    [1] = { .Type = DJI_M3508wheel, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x202, } },
+    [2] = { .Type = DJI_M3508wheel, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x203, } },
+    [3] = { .Type = DJI_M3508wheel, .FDCANFrame = { .TxIdentifier = 0x200, .RxIdentifier = 0x204, } },
 };
 
 /* 达妙 DM4310 电机(MIT 模式), 发 0x02 / 收 0x12;
@@ -144,8 +144,8 @@ void DJI_Motor_Info_Update(uint32_t *Identifier, uint8_t *Rx_Buf,DJI_Motor_Info_
     switch(DJI_Motor->Type)
     {
         case DJI_GM6020: DJI_Motor->Data.Angle = DJI_Motor_Encoder_To_Angle(&DJI_Motor->Data,1.f,8192); break;
-        case DJI_M3508: DJI_Motor->Data.Angle = DJI_Motor_Encoder_To_Angle(&DJI_Motor->Data,3591.f/187.f,8192); break;
-        case DJI_M350851: DJI_Motor->Data.Angle = DJI_Motor_Encoder_To_Angle(&DJI_Motor->Data,51.f,8192); break;
+        case DJI_M3508wheel: DJI_Motor->Data.Angle = DJI_Motor_Encoder_To_Angle(&DJI_Motor->Data,268.f/17.f,8192); break;
+        case DJI_M3508steer: DJI_Motor->Data.Angle = DJI_Motor_Encoder_To_Angle(&DJI_Motor->Data,8.f,8192); break;
         case DJI_M2006: DJI_Motor->Data.Angle = DJI_Motor_Encoder_To_Angle(&DJI_Motor->Data,36.f,8192); break;
         default:break;
     }

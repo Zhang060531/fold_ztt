@@ -859,25 +859,28 @@ static void PitchAngleRefSet(Gimbal_t* angle_set)
     float add_angle = 0;
     if (angle_set->robot_mode_set == ZERO_FORCE_MODE)
     {
-        //pitch_ref_vel = 0.0f;   //【新增】无力模式无指令，参考速度清零
+        //pitch_ref_vel = 0.0f;   //无力模式无指令，参考速度清零
         return;
     }
 
     else if (angle_set->robot_mode_set == EXTEND_MODE)
     {   
-				/*
-				* 只有大 pitch 已完成动作、稳定锁止后，才允许遥控器控制小 pitch。
-				* 此时使用 IMU 绝对角反馈。
-				*/
+				
+				//只有大 pitch 已完成动作、稳定锁止后，才允许遥控器控制小 pitch。
+				//此时使用 IMU 绝对角反馈。
 			  if(angle_set->motor_mode[PITCH]==ABSOLUTE_MODE)
 				{
-        // 俯仰目标角增量 = 摇杆输入 之和：【DT7】ch[1](右摇杆上下) + 【DT7】mouse.y(鼠标Y)+【图传VT13】Channel[1] +【图传VT13】Mouse.
-        add_angle = -(float)remote_ctrl.rc.ch[1] / CHANNEL_PITCH_SCALE_FACTOR - (float)VT13_Info.RC.Channel[1] / CHANNEL_PITCH_SCALE_FACTOR - (float)remote_ctrl.mouse.y / MOUSE_SCALE_FACTOR - VT13_Info.Mouse.Y / MOUSE_SCALE_FACTOR;
-        addPitchAngle(angle_set, -add_angle);
-
-        //【新增】速度前馈：把本周期角度增量换算成参考角速度(°/s)。
-        //        addPitchAngle 传的是 -add_angle，所以实际增量是 -add_angle，参考速度也跟着取反。
-        //pitch_ref_vel = -add_angle / GIMBAL_CONTROL_PERIOD_S;
+					 int16_t pitch_in = remote_ctrl.rc.ch[1];
+					if (pitch_in > -50 && pitch_in < 50) pitch_in = 0;   // ① 死区：中位残留当 0，治"慢慢往上漂"
+					
+					// 俯仰目标角增量 = 摇杆输入 之和：【DT7】ch[1](右摇杆上下) + 【DT7】mouse.y(鼠标Y)+【图传VT13】Channel[1] +【图传VT13】Mouse.
+					add_angle = -(float)pitch_in/ CHANNEL_PITCH_SCALE_FACTOR - (float)VT13_Info.RC.Channel[1] / CHANNEL_PITCH_SCALE_FACTOR - (float)remote_ctrl.mouse.y / MOUSE_SCALE_FACTOR - VT13_Info.Mouse.Y / MOUSE_SCALE_FACTOR;
+					//et16s遥控器 去掉负号
+					addPitchAngle(angle_set, add_angle);
+					
+					//【新增】速度前馈：把本周期角度增量换算成参考角速度(°/s)。
+					//        addPitchAngle 传的是 -add_angle，所以实际增量是 -add_angle，参考速度也跟着取反。
+					//pitch_ref_vel = -add_angle / GIMBAL_CONTROL_PERIOD_S;
     
 				}
 		}

@@ -262,7 +262,7 @@ extern volatile float gm6020_brake_dist_fold_deg;    // 折叠(下去)刹车距�
 #define ANGLE_MAX 180    // 通用角度上界
 
 #define PITCH_ABSOLUTE_MAX_ANGLE 35   // 俯仰绝对模式上限(抬头最大 +25°)
-#define PITCH_ABSOLUTE_MIN_ANGLE -10   // 俯仰绝对模式下限(低头最大 -3°)
+#define PITCH_ABSOLUTE_MIN_ANGLE -20   // 俯仰绝对模式下限(低头最大 -3°)
 #define YAW_ABSOLUTE_MAX_ANGLE 180
 #define YAW_ABSOLUTE_MIN_ANGLE -180
 

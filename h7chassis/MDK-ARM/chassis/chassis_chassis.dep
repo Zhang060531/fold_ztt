@@ -69,11 +69,11 @@ I (..\Middlewares\Third_Party\FreeRTOS\Source\portable\RVDS\ARM_CM4F\portmacro.h
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\mpu_wrappers.h)(0x6A5343C7)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\task.h)(0x6A5343C7)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\list.h)(0x6A5343C7)
-F (..\Application\Task\Src\Control_Task.c)(0x6B014606)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Application/Task/Inc -I ../Components/Device/Inc -I ../Components/Controller/Inc -I ../Components/Algorithm/Inc -I ../BSP/Inc -I ../SystemView/SEGGER/Syscalls -I ../SystemView/Sample/FreeRTOSV10 -I ../SystemView/Sample/FreeRTOSV10/Patch -I ../SystemView/Config -I ../SystemView/SEGGER -I ../Middlewares/ST/ARM/DSP/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Components/RMUI/Inc -I ../Components/RMUI/Src -I ../Drivers/CMSIS/RTOS2/Include-I./RTE/_chassis-ID:/Keil5/Pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32H723xx -DARM_MATH_CM7 -D__FPU_PRESENT="1U" -DARM_MATH_CHECK -DUSE_PWR_LDO_SUPPLY-o ./chassis/control_task.o -MMD)
+F (..\Application\Task\Src\Control_Task.c)(0x6B016974)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Application/Task/Inc -I ../Components/Device/Inc -I ../Components/Controller/Inc -I ../Components/Algorithm/Inc -I ../BSP/Inc -I ../SystemView/SEGGER/Syscalls -I ../SystemView/Sample/FreeRTOSV10 -I ../SystemView/Sample/FreeRTOSV10/Patch -I ../SystemView/Config -I ../SystemView/SEGGER -I ../Middlewares/ST/ARM/DSP/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Components/RMUI/Inc -I ../Components/RMUI/Src -I ../Drivers/CMSIS/RTOS2/Include-I./RTE/_chassis-ID:/Keil5/Pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32H723xx -DARM_MATH_CM7 -D__FPU_PRESENT="1U" -DARM_MATH_CHECK -DUSE_PWR_LDO_SUPPLY-o ./chassis/control_task.o -MMD)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os.h)(0x6A5343C7)
 I (..\Drivers\CMSIS\RTOS2\Include\cmsis_os2.h)(0x6A5343BC)
-I (..\Application\Task\Inc\Control_Task.h)(0x6B015116)
-I (..\Components\Device\Inc\Motor.h)(0x6AFF258C)
+I (..\Application\Task\Inc\Control_Task.h)(0x6B029648)
+I (..\Components\Device\Inc\Motor.h)(0x6B0294AB)
 I (..\Application\Task\Inc\config.h)(0x6AC24A54)
 I (..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\stm32h723xx.h)(0x6A5343BC)
 I (..\Drivers\CMSIS\Include\core_cm7.h)(0x6A5343BC)
@@ -127,12 +127,28 @@ I (..\Components\Controller\Inc\PID.h)(0x6AC24A54)
 I (..\Components\Algorithm\Inc\lpf.h)(0x6AC24A54)
 I (..\Application\Task\Inc\INS_Task.h)(0x6AC24A54)
 I (..\Components\Algorithm\Inc\ramp.h)(0x6AC24A54)
-F (..\Application\Task\Src\CAN_Task.c)(0x6AFF2602)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Application/Task/Inc -I ../Components/Device/Inc -I ../Components/Controller/Inc -I ../Components/Algorithm/Inc -I ../BSP/Inc -I ../SystemView/SEGGER/Syscalls -I ../SystemView/Sample/FreeRTOSV10 -I ../SystemView/Sample/FreeRTOSV10/Patch -I ../SystemView/Config -I ../SystemView/SEGGER -I ../Middlewares/ST/ARM/DSP/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Components/RMUI/Inc -I ../Components/RMUI/Src -I ../Drivers/CMSIS/RTOS2/Include-I./RTE/_chassis-ID:/Keil5/Pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32H723xx -DARM_MATH_CM7 -D__FPU_PRESENT="1U" -DARM_MATH_CHECK -DUSE_PWR_LDO_SUPPLY-o ./chassis/can_task.o -MMD)
+I (..\Middlewares\Third_Party\FreeRTOS\Source\include\FreeRTOS.h)(0x6A5343C7)
+I (..\Core\Inc\FreeRTOSConfig.h)(0x6AE62F1A)
+I (..\SystemView\Sample\FreeRTOSV10\SEGGER_SYSVIEW_FreeRTOS.h)(0x6AE62ABA)
+I (..\SystemView\SEGGER\SEGGER_SYSVIEW.h)(0x6AC24A54)
+I (..\SystemView\SEGGER\SEGGER.h)(0x6AC24A54)
+I (..\SystemView\Config\Global.h)(0x6AC24A54)
+I (..\SystemView\SEGGER\SEGGER_SYSVIEW_ConfDefaults.h)(0x6AC24A54)
+I (..\SystemView\Config\SEGGER_SYSVIEW_Conf.h)(0x6AC24A54)
+I (..\SystemView\Config\SEGGER_RTT_Conf.h)(0x6AC24A54)
+I (..\Middlewares\Third_Party\FreeRTOS\Source\include\projdefs.h)(0x6A5343C7)
+I (..\Middlewares\Third_Party\FreeRTOS\Source\include\portable.h)(0x6A5343C7)
+I (..\Middlewares\Third_Party\FreeRTOS\Source\include\deprecated_definitions.h)(0x6A5343C7)
+I (..\Middlewares\Third_Party\FreeRTOS\Source\portable\RVDS\ARM_CM4F\portmacro.h)(0x6A5343C7)
+I (..\Middlewares\Third_Party\FreeRTOS\Source\include\mpu_wrappers.h)(0x6A5343C7)
+I (..\Middlewares\Third_Party\FreeRTOS\Source\include\task.h)(0x6A5343C7)
+I (..\Middlewares\Third_Party\FreeRTOS\Source\include\list.h)(0x6A5343C7)
+F (..\Application\Task\Src\CAN_Task.c)(0x6B019CE1)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Application/Task/Inc -I ../Components/Device/Inc -I ../Components/Controller/Inc -I ../Components/Algorithm/Inc -I ../BSP/Inc -I ../SystemView/SEGGER/Syscalls -I ../SystemView/Sample/FreeRTOSV10 -I ../SystemView/Sample/FreeRTOSV10/Patch -I ../SystemView/Config -I ../SystemView/SEGGER -I ../Middlewares/ST/ARM/DSP/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Components/RMUI/Inc -I ../Components/RMUI/Src -I ../Drivers/CMSIS/RTOS2/Include-I./RTE/_chassis-ID:/Keil5/Pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32H723xx -DARM_MATH_CM7 -D__FPU_PRESENT="1U" -DARM_MATH_CHECK -DUSE_PWR_LDO_SUPPLY-o ./chassis/can_task.o -MMD)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os.h)(0x6A5343C7)
 I (..\Drivers\CMSIS\RTOS2\Include\cmsis_os2.h)(0x6A5343BC)
 I (..\Application\Task\Inc\CAN_Task.h)(0x6AC24A54)
-I (..\Application\Task\Inc\Control_Task.h)(0x6B015116)
-I (..\Components\Device\Inc\Motor.h)(0x6AFF258C)
+I (..\Application\Task\Inc\Control_Task.h)(0x6B029648)
+I (..\Components\Device\Inc\Motor.h)(0x6B0294AB)
 I (..\Application\Task\Inc\config.h)(0x6AC24A54)
 I (..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\stm32h723xx.h)(0x6A5343BC)
 I (..\Drivers\CMSIS\Include\core_cm7.h)(0x6A5343BC)
@@ -202,8 +218,8 @@ F (..\Application\Task\Src\Detect_Task.c)(0x6AC24A54)(-xc -std=c99 --target=arm-
 I (..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os.h)(0x6A5343C7)
 I (..\Drivers\CMSIS\RTOS2\Include\cmsis_os2.h)(0x6A5343BC)
 I (..\Application\Task\Inc\Detect_Task.h)(0x6AC24A54)
-I (..\Application\Task\Inc\Control_Task.h)(0x6B015116)
-I (..\Components\Device\Inc\Motor.h)(0x6AFF258C)
+I (..\Application\Task\Inc\Control_Task.h)(0x6B029648)
+I (..\Components\Device\Inc\Motor.h)(0x6B0294AB)
 I (..\Application\Task\Inc\config.h)(0x6AC24A54)
 I (..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\stm32h723xx.h)(0x6A5343BC)
 I (..\Drivers\CMSIS\Include\core_cm7.h)(0x6A5343BC)
@@ -296,8 +312,8 @@ I (..\Application\Task\Inc\UI_Task.h)(0x6AC24A54)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os.h)(0x6A5343C7)
 I (..\Drivers\CMSIS\RTOS2\Include\cmsis_os2.h)(0x6A5343BC)
 I (..\Components\Device\Inc\Referee_System.h)(0x6AC24A54)
-I (..\Application\Task\Inc\Control_Task.h)(0x6B015116)
-I (..\Components\Device\Inc\Motor.h)(0x6AFF258C)
+I (..\Application\Task\Inc\Control_Task.h)(0x6B029648)
+I (..\Components\Device\Inc\Motor.h)(0x6B0294AB)
 I (..\Application\Task\Inc\config.h)(0x6AC24A54)
 I (..\BSP\Inc\bsp_can.h)(0x6AFE9F64)
 I (..\Core\Inc\fdcan.h)(0x6AEF290D)
@@ -413,8 +429,8 @@ I (..\Application\Task\Inc\Test_Task.h)(0x6AC24A54)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os.h)(0x6A5343C7)
 I (..\Drivers\CMSIS\RTOS2\Include\cmsis_os2.h)(0x6A5343BC)
 I (..\Components\Device\Inc\Referee_System.h)(0x6AC24A54)
-I (..\Application\Task\Inc\Control_Task.h)(0x6B015116)
-I (..\Components\Device\Inc\Motor.h)(0x6AFF258C)
+I (..\Application\Task\Inc\Control_Task.h)(0x6B029648)
+I (..\Components\Device\Inc\Motor.h)(0x6B0294AB)
 I (..\Application\Task\Inc\config.h)(0x6AC24A54)
 I (..\BSP\Inc\bsp_can.h)(0x6AFE9F64)
 I (..\Core\Inc\fdcan.h)(0x6AEF290D)
@@ -426,8 +442,8 @@ I (..\Components\Algorithm\Inc\User_lib.h)(0x6AFD7542)
 I (..\BSP\Inc\bsp_uart.h)(0x6AC24A54)
 I (..\Application\Task\Inc\INS_Task.h)(0x6AC24A54)
 F (..\Application\Task\Inc\Config.h)(0x6AC24A54)()
-F (..\Components\Device\Src\Motor.c)(0x6AFFCA24)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Application/Task/Inc -I ../Components/Device/Inc -I ../Components/Controller/Inc -I ../Components/Algorithm/Inc -I ../BSP/Inc -I ../SystemView/SEGGER/Syscalls -I ../SystemView/Sample/FreeRTOSV10 -I ../SystemView/Sample/FreeRTOSV10/Patch -I ../SystemView/Config -I ../SystemView/SEGGER -I ../Middlewares/ST/ARM/DSP/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Components/RMUI/Inc -I ../Components/RMUI/Src -I ../Drivers/CMSIS/RTOS2/Include-I./RTE/_chassis-ID:/Keil5/Pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32H723xx -DARM_MATH_CM7 -D__FPU_PRESENT="1U" -DARM_MATH_CHECK -DUSE_PWR_LDO_SUPPLY-o ./chassis/motor.o -MMD)
-I (..\Components\Device\Inc\Motor.h)(0x6AFF258C)
+F (..\Components\Device\Src\Motor.c)(0x6B0294AB)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Application/Task/Inc -I ../Components/Device/Inc -I ../Components/Controller/Inc -I ../Components/Algorithm/Inc -I ../BSP/Inc -I ../SystemView/SEGGER/Syscalls -I ../SystemView/Sample/FreeRTOSV10 -I ../SystemView/Sample/FreeRTOSV10/Patch -I ../SystemView/Config -I ../SystemView/SEGGER -I ../Middlewares/ST/ARM/DSP/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Components/RMUI/Inc -I ../Components/RMUI/Src -I ../Drivers/CMSIS/RTOS2/Include-I./RTE/_chassis-ID:/Keil5/Pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32H723xx -DARM_MATH_CM7 -D__FPU_PRESENT="1U" -DARM_MATH_CHECK -DUSE_PWR_LDO_SUPPLY-o ./chassis/motor.o -MMD)
+I (..\Components\Device\Inc\Motor.h)(0x6B0294AB)
 I (..\Application\Task\Inc\config.h)(0x6AC24A54)
 I (..\Drivers\CMSIS\Device\ST\STM32H7xx\Include\stm32h723xx.h)(0x6A5343BC)
 I (..\Drivers\CMSIS\Include\core_cm7.h)(0x6A5343BC)
@@ -472,7 +488,7 @@ I (..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd_ex.h)(0x6A5343BC)
 I (..\Core\Inc\fdcan.h)(0x6AEF290D)
 I (..\Core\Inc\main.h)(0x6AE62F1F)
 I (..\Components\Device\Inc\legacy_encoder.h)(0x6AFD1D02)
-I (..\Application\Task\Inc\Control_Task.h)(0x6B015116)
+I (..\Application\Task\Inc\Control_Task.h)(0x6B029648)
 I (..\Components\Device\Inc\Referee_System.h)(0x6AC24A54)
 I (..\Middlewares\ST\ARM\DSP\Inc\arm_math.h)(0x69F356EC)
 I (..\Drivers\CMSIS\Include\cmsis_compiler.h)(0x6A5343BC)
@@ -712,7 +728,7 @@ I (..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_uart_ex.h)(0x6A5343BC)
 I (..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd.h)(0x6A5343BC)
 I (..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_ll_usb.h)(0x6A5343BC)
 I (..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd_ex.h)(0x6A5343BC)
-F (..\BSP\Src\bsp_can.c)(0x6AFF2E4D)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Application/Task/Inc -I ../Components/Device/Inc -I ../Components/Controller/Inc -I ../Components/Algorithm/Inc -I ../BSP/Inc -I ../SystemView/SEGGER/Syscalls -I ../SystemView/Sample/FreeRTOSV10 -I ../SystemView/Sample/FreeRTOSV10/Patch -I ../SystemView/Config -I ../SystemView/SEGGER -I ../Middlewares/ST/ARM/DSP/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Components/RMUI/Inc -I ../Components/RMUI/Src -I ../Drivers/CMSIS/RTOS2/Include-I./RTE/_chassis-ID:/Keil5/Pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32H723xx -DARM_MATH_CM7 -D__FPU_PRESENT="1U" -DARM_MATH_CHECK -DUSE_PWR_LDO_SUPPLY-o ./chassis/bsp_can.o -MMD)
+F (..\BSP\Src\bsp_can.c)(0x6B01690C)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -Wno-packed -Wno-missing-variable-declarations -Wno-missing-prototypes -Wno-missing-noreturn -Wno-sign-conversion -Wno-nonportable-include-path -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Core/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc -I ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I ../Drivers/CMSIS/Include -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Application/Task/Inc -I ../Components/Device/Inc -I ../Components/Controller/Inc -I ../Components/Algorithm/Inc -I ../BSP/Inc -I ../SystemView/SEGGER/Syscalls -I ../SystemView/Sample/FreeRTOSV10 -I ../SystemView/Sample/FreeRTOSV10/Patch -I ../SystemView/Config -I ../SystemView/SEGGER -I ../Middlewares/ST/ARM/DSP/Inc -I ../USB_DEVICE/App -I ../USB_DEVICE/Target -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Components/RMUI/Inc -I ../Components/RMUI/Src -I ../Drivers/CMSIS/RTOS2/Include-I./RTE/_chassis-ID:/Keil5/Pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-D__UVISION_VERSION="543" -DSTM32H723xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32H723xx -DARM_MATH_CM7 -D__FPU_PRESENT="1U" -DARM_MATH_CHECK -DUSE_PWR_LDO_SUPPLY-o ./chassis/bsp_can.o -MMD)
 I (..\Core\Inc\fdcan.h)(0x6AEF290D)
 I (..\Core\Inc\main.h)(0x6AE62F1F)
 I (..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal.h)(0x6A5343BC)
@@ -754,11 +770,11 @@ I (..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_ll_usb.h)(0x6A5343BC)
 I (..\Drivers\STM32H7xx_HAL_Driver\Inc\stm32h7xx_hal_pcd_ex.h)(0x6A5343BC)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os.h)(0x6A5343C7)
 I (..\Drivers\CMSIS\RTOS2\Include\cmsis_os2.h)(0x6A5343BC)
-I (..\Components\Device\Inc\Motor.h)(0x6AFF258C)
+I (..\Components\Device\Inc\Motor.h)(0x6B0294AB)
 I (..\Application\Task\Inc\config.h)(0x6AC24A54)
 I (..\BSP\Inc\bsp_can.h)(0x6AFE9F64)
 I (..\Components\Device\Inc\legacy_encoder.h)(0x6AFD1D02)
-I (..\Application\Task\Inc\Control_Task.h)(0x6B015116)
+I (..\Application\Task\Inc\Control_Task.h)(0x6B029648)
 I (..\Components\Device\Inc\Referee_System.h)(0x6AC24A54)
 I (..\Middlewares\ST\ARM\DSP\Inc\arm_math.h)(0x69F356EC)
 I (..\Drivers\CMSIS\Include\cmsis_compiler.h)(0x6A5343BC)

@@ -90,6 +90,7 @@ void BSP_USART_Init(void){
 	
 	//USART3 Init（注：这里实际初始化的是 USART5，接 SBUS 遥控接收机）
 	 USART_RxDMA_MultiBuffer_Init(&huart5,(uint32_t *)SBUS_MultiRx_Buf[0],(uint32_t *)SBUS_MultiRx_Buf[1],SBUS_RX_BUF_NUM);
+		
 
 }
 

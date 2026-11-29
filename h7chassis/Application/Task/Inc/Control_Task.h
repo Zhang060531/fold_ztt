@@ -81,12 +81,24 @@
 #define CHASSIS_Y 1
 #define CHASSIS_Z 2
 
+//云台指令保护参数
+// * 1) CHASSIS_CMD_TIMEOUT_TICK：0x21 速度帧超时阈值(单位 ms)。
+// *    云台 1ms 发一帧，这里留 50ms 裕量；超过 50ms 没收到新帧就停车(防丢指令暴走)。
+// *    想更灵敏就调小(比如 20)，想抗丢帧就调大(比如 100)。
+// * 2) CHASSIS_DEADZONE_LIN：X/Y 平移速度死区(单位 m/s)，小于它按 0 处理，防摇杆回中漂移。
+// * 3) CHASSIS_DEADZONE_ANG：Z 旋转角速度死区(单位 rad/s)，同上。 */
+
+#define CHASSIS_CMD_TIMEOUT_TICK  50
+#define CHASSIS_DEADZONE_LIN      0.02f
+#define CHASSIS_DEADZONE_ANG      0.05f
+
+
 /* 麦轮速度解算相关常量：
  *  - WHEEL_PERIMETER    ：轮子周长 (mm)
  *  - CHASSIS_DECELE_RATIO：底盘减速比（电机转速/轮子转速，3591/187≈19.2）
  *  - Radius             ：轮距相关的几何系数（用于旋转分量的折算） */
 #define WHEEL_PERIMETER 180
-#define CHASSIS_DECELE_RATIO 3591.f/187.f
+#define CHASSIS_DECELE_RATIO 268.f/17.f      
 #define Radius 2.3961f
 
 
@@ -309,6 +321,9 @@ void Absolute_Calc(Chassis_Info_Typedef* absolute_speed, float angle);/* 坐标�
  * Control_Task.c 中并没有实现（实际用的是 Mecanum_Calc），属于死声明，勿依赖。 */
 
 void CHASSIS_Single_Loop_Out(void);                                  /* 底盘速度环 PID 输出电流 */
+
+void Chassis_Speed_Set(void);   /* 云台指令(模式+速度) → 底盘 X/Y/Z 速度设定 */
+
 float32_t Find_min_Angle(float32_t angle1, float32_t angle2);
 void AngleLoop_f(float *angle, float max_angle);
 void AngleLoop_int(int32_t *angle, int32_t max_angle);
